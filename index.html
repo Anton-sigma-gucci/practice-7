@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="TechStore is an online electronics shop: smartphones, laptops, headphones and accessories with fast delivery, warranty and easy returns.">
+  <title>TechStore — Electronics Catalog</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3ET%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <script src="tests.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="logo" href="#/home">Tech<span>Store</span></a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#/home" data-route="home">Home</a>
+        <a href="#/catalog" data-route="catalog">Catalog</a>
+        <a href="#/about" data-route="about">About</a>
+        <a href="#/contact" data-route="contact">Contact</a>
+        <a href="#/ui-kit" data-route="ui-kit">UI Kit</a>
+      </nav>
+
+      <label class="search">
+        <span aria-hidden="true">🔍</span>
+        <input id="search-input" type="search" placeholder="Search products"
+          aria-label="Search products by name" autocomplete="off">
+      </label>
+
+      <div class="header-actions">
+        <div class="fav-indicator" title="Favorites">
+          <span aria-hidden="true">♥</span>
+          <span class="sr-only">Favorites:</span>
+          <b id="fav-count">0</b>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button"
+          aria-label="Switch color theme">☀</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HOME -->
+    <section id="page-home" class="page" data-page="home">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="eyebrow">TECHSTORE / YOUR EVERYDAY TECH</span>
+          <h1>Technology for your lifestyle</h1>
+          <p>Laptops, smartphones, headphones and accessories from brands you trust, picked for everyday work, play and travel.</p>
+          <button type="button" class="btn" id="explore-btn">Explore Catalog</button>
+        </div>
+        <div class="hero-img">
+          <img data-fallback
+            src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=75"
+            alt="Modern silver laptop on a desk">
+        </div>
+      </div>
+
+      <h2 class="section-title">Popular Products</h2>
+      <div class="grid grid-popular" id="popular-grid"></div>
+
+      <h2 class="section-title">Why TechStore</h2>
+      <div class="features">
+        <div class="feature">
+          <span class="icon" aria-hidden="true">🚚</span>
+          <div><h3>Fast delivery</h3><p>Orders leave our warehouse within one business day.</p></div>
+        </div>
+        <div class="feature">
+          <span class="icon" aria-hidden="true">🛡️</span>
+          <div><h3>Warranty included</h3><p>Every device comes with a 24-month warranty.</p></div>
+        </div>
+        <div class="feature">
+          <span class="icon" aria-hidden="true">↩️</span>
+          <div><h3>Easy returns</h3><p>Change your mind within 30 days and send it back.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG -->
+    <section id="page-catalog" class="page" data-page="catalog">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">TECHSTORE / PRODUCTS</span>
+          <h1>Explore Our Catalog</h1>
+          <p class="lead">Find the right technology for your everyday needs.</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="refresh-btn">↻ Refresh catalog</button>
+      </div>
+
+      <div class="state-demo">
+        <div>
+          <span class="eyebrow">SCREEN STATES</span>
+          <p class="state-demo-caption">Preview different catalog states</p>
+        </div>
+        <div class="state-buttons" role="group" aria-label="Catalog screen states">
+          <button type="button" data-show-state="loading">Loading</button>
+          <button type="button" data-show-state="content" class="active">Content</button>
+          <button type="button" data-show-state="empty">Empty</button>
+          <button type="button" data-show-state="error">Error</button>
+        </div>
+      </div>
+
+      <div class="catalog-layout">
+        <aside class="sidebar" id="categories" aria-label="Categories">
+          <h2 class="side-title">Categories</h2>
+          <button type="button" class="cat active" data-category="All">All Products</button>
+          <button type="button" class="cat" data-category="Smartphones">Smartphones</button>
+          <button type="button" class="cat" data-category="Laptops">Laptops</button>
+          <button type="button" class="cat" data-category="Headphones">Headphones</button>
+          <button type="button" class="cat" data-category="Accessories">Accessories</button>
+        </aside>
+
+        <div class="catalog-results">
+          <p id="search-hint" class="search-hint hidden" role="status">Enter a search term: spaces only are ignored.</p>
+
+          <!-- LOADING STATE -->
+          <div class="screen-state hidden" data-state="loading" aria-live="polite">
+            <div class="skeleton-grid">
+              <div class="skeleton-card">
+                <div class="skeleton-image"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line short"></div>
+                <div class="skeleton-line"></div>
+              </div>
+              <div class="skeleton-card">
+                <div class="skeleton-image"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line short"></div>
+                <div class="skeleton-line"></div>
+              </div>
+              <div class="skeleton-card">
+                <div class="skeleton-image"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line short"></div>
+                <div class="skeleton-line"></div>
+              </div>
+            </div>
+            <p class="state-hint">Loading products...</p>
+          </div>
+
+          <!-- CONTENT STATE -->
+          <div class="screen-state" data-state="content">
+            <div class="grid" id="catalog-grid"></div>
+          </div>
+
+          <!-- EMPTY STATE -->
+          <div class="screen-state hidden" data-state="empty">
+            <div class="empty-state">
+              <div class="state-icon">⌕</div>
+              <h2>No products found</h2>
+              <p>We couldn't find products matching your search. Try another keyword or reset filters.</p>
+              <p id="empty-query" class="empty-query hidden">No results for: <strong id="empty-query-text"></strong></p>
+              <button type="button" class="btn" id="reset-filters-btn">Reset filters</button>
+            </div>
+          </div>
+
+          <!-- ERROR STATE -->
+          <div class="screen-state hidden" data-state="error" role="alert">
+            <div class="error-state">
+              <div class="state-icon error-icon">!</div>
+              <h2>Something went wrong</h2>
+              <p>We couldn't load the catalog. Check your connection and try again.</p>
+              <button type="button" class="btn" id="retry-btn">Try again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="page-about" class="page" data-page="about">
+      <span class="eyebrow">TECHSTORE / ABOUT US</span>
+      <h1>About TechStore</h1>
+      <p class="lead">TechStore is an online shop for everyday electronics. We select a compact range of devices, check every product ourselves and describe it honestly, so choosing the right gadget takes minutes instead of hours.</p>
+      <h2 class="sr-only">Why choose TechStore</h2>
+      <div class="features">
+        <div class="feature"><span class="icon" aria-hidden="true">✅</span><div><h3>Quality Products</h3><p>Only tested devices from official suppliers.</p></div></div>
+        <div class="feature"><span class="icon" aria-hidden="true">💬</span><div><h3>Customer Support</h3><p>Real people answer your questions every day.</p></div></div>
+        <div class="feature"><span class="icon" aria-hidden="true">📦</span><div><h3>Wide Selection</h3><p>Phones, laptops, audio and accessories in one place.</p></div></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="page-contact" class="page" data-page="contact">
+      <span class="eyebrow">TECHSTORE / CONTACT</span>
+      <h1>Get in Touch</h1>
+      <div class="contact-layout">
+        <div class="contact-info">
+          <h2>Contact information</h2>
+          <p>📍 12 Market Street, Kyiv, Ukraine</p>
+          <p>✉️ support@techstore.example</p>
+          <p>📞 +380 44 123 45 67</p>
+          <p>🕘 Mon–Fri, 9:00–18:00</p>
+        </div>
+
+        <form id="contact-form" class="form">
+          <label>Full Name
+            <input type="text" name="name" required minlength="2" placeholder="Your name" aria-describedby="name-error">
+            <span class="field-error hidden" id="name-error"></span>
+          </label>
+          <label>Email
+            <input type="email" name="email" required placeholder="you@example.com">
+          </label>
+          <label>Message
+            <textarea name="message" rows="5" required minlength="10" placeholder="How can we help?" aria-describedby="message-error"></textarea>
+            <span class="field-error hidden" id="message-error"></span>
+          </label>
+          <button type="submit" class="btn">Send Message</button>
+          <p id="form-status" class="form-status hidden" role="status">Thank you! Your message has been sent.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- UI KIT -->
+    <section id="page-ui-kit" class="page" data-page="ui-kit">
+      <span class="eyebrow">TECHSTORE / DESIGN SYSTEM</span>
+      <h1>UI Kit</h1>
+      <p class="lead">Reusable interface components, design tokens and component states used across TechStore.</p>
+
+      <div class="ui-kit-intro">
+        <div>
+          <h2>Design foundations</h2>
+          <p>Three levels of design tokens: primitive, semantic and component.</p>
+        </div>
+        <div class="token-levels">
+          <span>01 / Primitive</span>
+          <span>02 / Semantic</span>
+          <span>03 / Component</span>
+        </div>
+      </div>
+
+      <div class="ui-kit-grid">
+        <article class="kit-panel">
+          <span class="eyebrow">COMPONENT / BUTTONS</span>
+          <h2>Buttons</h2>
+          <p class="kit-description">Available button styles and interaction states.</p>
+          <div class="kit-component-row">
+            <button class="btn" type="button">Primary</button>
+            <button class="btn btn-outline" type="button">Secondary</button>
+            <button class="btn btn-danger" type="button">Danger</button>
+            <button class="btn" type="button" disabled>Disabled</button>
+          </div>
+          <div class="kit-component-row">
+            <button class="btn kit-hover" type="button">Hover preview</button>
+            <button class="btn kit-focus" type="button">Focus preview</button>
+          </div>
+        </article>
+
+        <article class="kit-panel">
+          <span class="eyebrow">COMPONENT / INPUTS</span>
+          <h2>Form elements</h2>
+          <p class="kit-description">Default, focus, error and disabled input states.</p>
+          <div class="kit-fields">
+            <label>Default
+              <input type="text" placeholder="Enter your name">
+            </label>
+            <label>Focus preview
+              <input class="kit-focus-input" type="text" value="Focused input">
+            </label>
+            <label>Error
+              <input class="input-error" type="email" value="wrong-email">
+              <span class="field-error">Please enter a valid email address.</span>
+            </label>
+            <label>Disabled
+              <input type="text" value="Unavailable field" disabled>
+            </label>
+          </div>
+        </article>
+
+        <article class="kit-panel">
+          <span class="eyebrow">COMPONENT / CARDS</span>
+          <h2>Product card</h2>
+          <p class="kit-description">Example of a reusable product card.</p>
+          <div class="card kit-product-card">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=70" alt="Wireless headphones">
+            </div>
+            <h3>Studio Wireless Headphones</h3>
+            <p class="cat-label">Headphones</p>
+            <p class="price">$299</p>
+            <button class="btn btn-outline" type="button">View details</button>
+          </div>
+        </article>
+
+        <article class="kit-panel">
+          <span class="eyebrow">FOUNDATION / COLORS</span>
+          <h2>Color palette</h2>
+          <p class="kit-description">Core colors used in the interface.</p>
+          <div class="color-swatches">
+            <div><span class="swatch swatch-primary"></span><small>Primary</small></div>
+            <div><span class="swatch swatch-page"></span><small>Page</small></div>
+            <div><span class="swatch swatch-surface"></span><small>Surface</small></div>
+            <div><span class="swatch swatch-border"></span><small>Border</small></div>
+            <div><span class="swatch swatch-danger"></span><small>Danger</small></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="logo" href="#/home">Tech<span>Store</span></a>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#/home">Home</a>
+        <a href="#/catalog">Catalog</a>
+        <a href="#/ui-kit">UI Kit</a>
+        <a href="#/contact">Contact</a>
+      </nav>
+      <span class="session">Session time <b id="session-timer">00:00</b></span>
+    </div>
+    <div class="container copyright">© 2026 TechStore. All rights reserved.</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,138 @@
+
+/* =================================
+   LEVEL 1 — PRIMITIVE TOKENS
+================================= */
+
+:root {
+  /* Brand colors */
+  --blue-500: #3478f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+
+  /* Neutral colors */
+  --neutral-950: #101318;
+  --neutral-900: #151a22;
+  --neutral-800: #191f29;
+  --neutral-700: #293241;
+  --neutral-500: #929baa;
+  --neutral-300: #cbd5e1;
+  --neutral-100: #f5f7fa;
+  --white: #ffffff;
+
+  /* Status colors */
+  --red-500: #e5484d;
+  --red-100: #451f25;
+  --green-500: #46c37b;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Typography */
+  --font-family: "Inter", system-ui, sans-serif;
+  --font-xs: 0.8rem;
+  --font-sm: 0.9rem;
+  --font-md: 1rem;
+  --font-lg: 1.15rem;
+  --font-xl: 1.5rem;
+  --font-2xl: 2rem;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* =================================
+   LEVEL 2 — SEMANTIC TOKENS
+================================= */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-page: var(--neutral-950);
+  --bg-surface: var(--neutral-800);
+  --bg-secondary: var(--neutral-900);
+
+  --text-primary: var(--neutral-100);
+  --text-secondary: var(--neutral-500);
+  --text-inverse: var(--white);
+
+  --color-primary: var(--blue-500);
+  --color-primary-hover: var(--blue-600);
+  --color-danger: var(--red-500);
+  --color-danger-bg: var(--red-100);
+  --color-success: var(--green-500);
+
+  --border-default: var(--neutral-700);
+  --border-focus: var(--blue-500);
+
+  --shadow-default: var(--shadow-md);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-page: #f5f7fa;
+  --bg-surface: #ffffff;
+  --bg-secondary: #e9edf3;
+
+  --text-primary: #101318;
+  --text-secondary: #626d7d;
+  --text-inverse: #ffffff;
+
+  --border-default: #d5dce5;
+  --shadow-default: 0 10px 30px rgba(16, 19, 24, 0.08);
+
+  --color-danger-bg: #fde8e8;
+}
+
+/* =================================
+   LEVEL 3 — COMPONENT TOKENS
+================================= */
+
+:root {
+  /* Buttons */
+  --btn-primary-bg: var(--color-primary);
+  --btn-primary-text: var(--text-inverse);
+  --btn-primary-hover: var(--color-primary-hover);
+
+  --btn-secondary-bg: var(--bg-secondary);
+  --btn-secondary-text: var(--text-primary);
+
+  --btn-danger-bg: var(--color-danger);
+  --btn-danger-text: var(--text-inverse);
+
+  --btn-radius: var(--radius-md);
+  --btn-padding: var(--space-3) var(--space-6);
+
+  /* Inputs */
+  --input-bg: var(--bg-page);
+  --input-text: var(--text-primary);
+  --input-border: var(--border-default);
+  --input-radius: var(--radius-md);
+  --input-padding: var(--space-3) var(--space-4);
+
+  /* Cards */
+  --card-bg: var(--bg-surface);
+  --card-border: var(--border-default);
+  --card-radius: var(--radius-lg);
+  --card-padding: var(--space-5);
+  --card-shadow: var(--shadow-default);
+}
